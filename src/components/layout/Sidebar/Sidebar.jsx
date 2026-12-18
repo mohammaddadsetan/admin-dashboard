@@ -21,13 +21,15 @@ function Sidebar() {
             <div className="mt-2 *:w-full *:flex *:items-center *:gap-2 *:h-10 *:duration-150 *:hover:bg-gray-100 space-y-1  *:px-3 *:rounded-md text-gray-700">
               {menu.items.map((nav) => (
                 <NavLink
-                  to={nav.href}
+                  to={nav.active ? nav.href : "#"}
                   key={nav.id}
                   className={({ isActive }) =>
                     clsx(
-                      isActive
-                        ? "relative before:absolute before:w-1 before:h-full l before:primary-bg before:-right-6 *:[svg]:text-teal-600! before:border-none bg-zinc-100/60"
-                        : "border-transparent!",
+                      nav.active
+                        ? isActive
+                          ? "relative before:absolute before:w-1 before:h-full l before:primary-bg before:-right-6 *:[svg]:text-teal-600! before:border-none bg-zinc-100/60"
+                          : "border-transparent!"
+                        : "event-none pointer-events-none text-gray-400 cursor-not-allowed",
                     )
                   }
                 >
